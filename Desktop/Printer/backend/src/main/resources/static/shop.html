@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Xerox - Merchant Dashboard</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Full width viewport modifications */
+    body {
+      height: 100vh;
+      overflow: hidden;
+    }
+    
+    .shop-standalone-container {
+      display: flex;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      background: #020617;
+    }
+
+    .shop-portal {
+      width: 100%;
+      height: 100vh;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="shop-standalone-container">
+    <div class="shop-portal">
+      <!-- Sidebar Navigation -->
+      <aside class="shop-sidebar">
+        <div class="shop-profile">
+          <div class="shop-avatar">S</div>
+          <div class="shop-name-block">
+            <h3 id="sidebar-shop-name">Suneel Xerox</h3>
+            <span class="role-badge">Owner Portal</span>
+          </div>
+        </div>
+        
+        <nav class="sidebar-nav">
+          <button class="nav-item active" id="nav-dash" onclick="switchShopTab('dashboard')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+            Dashboard
+          </button>
+          <button class="nav-item" id="nav-queue" onclick="switchShopTab('queue')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            Order Queue
+            <span class="nav-badge" id="pending-badge-count" style="display: none;">0</span>
+          </button>
+          <button class="nav-item" id="nav-qr" onclick="switchShopTab('qrcode')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M7 17h.01M17 17h.01M17 7h.01"/></svg>
+            Counter QR Code
+          </button>
+          <button class="nav-item" id="nav-settings" onclick="switchShopTab('settings')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Shop Settings
+          </button>
+        </nav>
+      </aside>
+
+      <!-- Main Dashboard Viewport -->
+      <div class="shop-main">
+        <!-- TOP NAV BAR -->
+        <div class="top-nav">
+          <h2>Xerox Order Center</h2>
+          <div class="header-actions">
+            <label class="switch-container">
+              <span class="switch-label">Shop Status</span>
+              <div class="switch">
+                <input type="checkbox" id="shop-open-checkbox" checked onchange="toggleShopOpen(event)">
+                <span class="slider"></span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- TAB CONTENT: Dashboard -->
+        <div class="tab-content active" id="tab-dashboard">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-title">Today's Revenue</span>
+              <h2 class="stat-value" id="stat-revenue">₹0.00</h2>
+              <div class="stat-meta success">
+                <span>+100% since start</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-title">Pending Jobs</span>
+              <h2 class="stat-value" id="stat-pending">0</h2>
+              <div class="stat-meta warning">
+                <span>Needs action</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-title">Active Printing</span>
+              <h2 class="stat-value" id="stat-printing">0</h2>
+              <div class="stat-meta info">
+                <span>In progress</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-title">Completed Orders</span>
+              <h2 class="stat-value" id="stat-completed">0</h2>
+              <div class="stat-meta success">
+                <span>Delivered today</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-sections">
+            <div class="dashboard-table-card">
+              <div class="card-header">
+                <h3>Recent Incoming Orders</h3>
+                <button class="text-link" onclick="switchShopTab('queue')">View All Queue</button>
+              </div>
+              <div class="table-container">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Order ID</th>
+                      <th>File Name</th>
+                      <th>Pages</th>
+                      <th>Copies</th>
+                      <th>Color</th>
+                      <th>Total Price</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-orders-tbody">
+                    <!-- Dynamic Rows -->
+                    <tr>
+                      <td colspan="8" class="empty-state">No orders received yet. Waiting for customer uploads...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Revenue Chart Mock -->
+            <div class="dashboard-side-card">
+              <h3>Today's Analytics</h3>
+              <div class="mock-chart">
+                <div class="chart-bars">
+                  <div class="bar-container"><div class="bar" style="height: 20%;"></div><span>9AM</span></div>
+                  <div class="bar-container"><div class="bar" style="height: 45%;"></div><span>11AM</span></div>
+                  <div class="bar-container"><div class="bar" style="height: 80%;"></div><span>1PM</span></div>
+                  <div class="bar-container"><div class="bar" style="height: 60%;"></div><span>3PM</span></div>
+                  <div class="bar-container"><div class="bar" style="height: 95%;"></div><span>5PM</span></div>
+                </div>
+              </div>
+              <div class="analytics-breakdown">
+                <div class="breakdown-row">
+                  <span>B/W Prints</span>
+                  <strong id="analytics-bw-count">0 pages</strong>
+                </div>
+                <div class="breakdown-row">
+                  <span>Color Prints</span>
+                  <strong id="analytics-color-count">0 pages</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB CONTENT: Order Queue -->
+        <div class="tab-content" id="tab-queue">
+          <div class="queue-header">
+            <div class="filter-tabs">
+              <button class="filter-tab active" id="ft-all" onclick="filterQueue('all')">All</button>
+              <button class="filter-tab" id="ft-new" onclick="filterQueue('submitted')">New <span class="badge" id="count-new">0</span></button>
+              <button class="filter-tab" id="ft-printing" onclick="filterQueue('printing')">Printing <span class="badge" id="count-printing">0</span></button>
+              <button class="filter-tab" id="ft-ready" onclick="filterQueue('ready')">Ready for Pickup <span class="badge" id="count-ready">0</span></button>
+              <button class="filter-tab" id="ft-completed" onclick="filterQueue('completed')">Completed</button>
+            </div>
+          </div>
+
+          <div class="queue-layout">
+            <!-- Left list of queue -->
+            <div class="queue-list" id="queue-list-container">
+              <div class="empty-state">No orders match this status filter.</div>
+            </div>
+
+            <!-- Right detail pane of selected order -->
+            <div class="queue-detail-pane" id="queue-detail-pane">
+              <div class="detail-empty">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="empty-icon"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <h3>No Order Selected</h3>
+                <p>Click on any order in the queue list to view its configuration, preview the document, and manage status.</p>
+              </div>
+              
+              <!-- Details Content -->
+              <div class="detail-content" id="detail-card-content" style="display: none;">
+                <div class="detail-header-block">
+                  <div>
+                    <div class="order-id-tag"><h3 id="det-order-id">#X294A</h3> <span class="status-badge" id="det-status">Pending</span></div>
+                    <p class="customer-tag" id="det-customer">Customer: Suneel (ID: 4801)</p>
+                  </div>
+                  <div class="detail-amount" id="det-amount">₹18.00</div>
+                </div>
+
+                <!-- Document Preview -->
+                <div class="document-preview-container">
+                  <div class="preview-header">
+                    <span class="preview-title" id="det-filename">Resume.pdf (2 pages)</span>
+                    <a href="#" class="preview-zoom-btn" onclick="alert('Document download initiated (mocked)')">Download File</a>
+                  </div>
+                  <div class="preview-body" id="document-preview-body">
+                    <!-- Renders dynamic PDF/image preview contents -->
+                  </div>
+                </div>
+
+                <!-- Details specs table -->
+                <div class="detail-specs">
+                  <div class="spec-tile">
+                    <span class="spec-label">Print Option</span>
+                    <strong class="spec-value" id="det-opt-type">Black & White</strong>
+                  </div>
+                  <div class="spec-tile">
+                    <span class="spec-label">Copies</span>
+                    <strong class="spec-value" id="det-opt-copies">1 Copy</strong>
+                  </div>
+                  <div class="spec-tile">
+                    <span class="spec-label">Pages</span>
+                    <strong class="spec-value" id="det-opt-pages">Pages 1-10</strong>
+                  </div>
+                  <div class="spec-tile">
+                    <span class="spec-label">Layout</span>
+                    <strong class="spec-value" id="det-opt-layout">Double Sided (Duplex)</strong>
+                  </div>
+                </div>
+
+                <!-- Actions panel -->
+                <div class="detail-actions" id="detail-actions-panel">
+                  <!-- Action buttons dynamically inserted based on status -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB CONTENT: Counter QR Code -->
+        <div class="tab-content" id="tab-qrcode">
+          <div class="qr-management-card">
+            <div class="qr-display-section">
+              <div class="qr-printable-board" id="qr-board">
+                <div class="qr-shop-header">
+                  <h2 id="qr-shop-header-title">Suneel Xerox</h2>
+                  <p>SCAN TO PRINT INSTANTLY</p>
+                </div>
+                <div class="qr-code-wrapper">
+                  <!-- SVG-based QR Code representation -->
+                  <svg viewBox="0 0 100 100" class="shop-qr-svg">
+                    <rect x="0" y="0" width="25" height="25" fill="black" />
+                    <rect x="3" y="3" width="19" height="19" fill="white" />
+                    <rect x="7" y="7" width="11" height="11" fill="black" />
+                    
+                    <rect x="75" y="0" width="25" height="25" fill="black" />
+                    <rect x="78" y="3" width="19" height="19" fill="white" />
+                    <rect x="82" y="7" width="11" height="11" fill="black" />
+                    
+                    <rect x="0" y="75" width="25" height="25" fill="black" />
+                    <rect x="3" y="78" width="19" height="19" fill="white" />
+                    <rect x="7" y="82" width="11" height="11" fill="black" />
+
+                    <rect x="35" y="5" width="5" height="15" fill="black" />
+                    <rect x="45" y="0" width="10" height="5" fill="black" />
+                    <rect x="60" y="10" width="5" height="5" fill="black" />
+                    
+                    <rect x="10" y="35" width="15" height="5" fill="black" />
+                    <rect x="0" y="45" width="5" height="10" fill="black" />
+                    <rect x="20" y="50" width="5" height="15" fill="black" />
+
+                    <rect x="35" y="35" width="30" height="30" fill="black" />
+                    <rect x="40" y="40" width="20" height="20" fill="white" />
+                    <rect x="48" y="48" width="4" height="4" fill="black" />
+
+                    <rect x="75" y="35" width="10" height="5" fill="black" />
+                    <rect x="90" y="45" width="5" height="15" fill="black" />
+                    <rect x="80" y="60" width="15" height="5" fill="black" />
+
+                    <rect x="35" y="75" width="15" height="5" fill="black" />
+                    <rect x="45" y="85" width="5" height="10" fill="black" />
+                    <rect x="60" y="90" width="15" height="5" fill="black" />
+                    
+                    <rect x="75" y="75" width="5" height="5" fill="black" />
+                    <rect x="85" y="85" width="10" height="10" fill="black" />
+                  </svg>
+                </div>
+                <div class="qr-shop-footer">
+                  <span>Powered by Smart Xerox System</span>
+                </div>
+              </div>
+              <div class="qr-control-panel">
+                <h3>Merchant Desk QR</h3>
+                <p>Print this QR code and display it on your shop counter or entry door. Customers can scan it to instantly access your shop's menu, upload files, configure copies, and pay securely.</p>
+                <button class="qr-print-btn" onclick="window.print()">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                  Print Shop Board
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB CONTENT: Shop Settings -->
+        <div class="tab-content" id="tab-settings">
+          <div class="settings-card">
+            <h3>Pricing & Rates Settings</h3>
+            <p class="settings-desc">Update the price rates per page. Customer costs will recalculate instantly.</p>
+            
+            <div class="settings-form">
+              <div class="form-group-row">
+                <div class="form-group">
+                  <label for="set-shop-name">Shop Name</label>
+                  <input type="text" id="set-shop-name" value="Suneel Xerox">
+                </div>
+                <div class="form-group">
+                  <label for="set-shop-address">Shop Address</label>
+                  <input type="text" id="set-shop-address" value="Sector 4, Main Road, Counter A">
+                </div>
+              </div>
+
+              <div class="form-group-row">
+                <div class="form-group">
+                  <label for="set-price-bw">Price per Black & White Page (₹)</label>
+                  <input type="number" id="set-price-bw" value="2" min="0" step="0.5">
+                </div>
+                <div class="form-group">
+                  <label for="set-price-color">Price per Color Page (₹)</label>
+                  <input type="number" id="set-price-color" value="10" min="0" step="0.5">
+                </div>
+              </div>
+
+              <div class="form-group-row">
+                <div class="form-group">
+                  <label for="set-discount-duplex">Double-sided (Duplex) Discount per page (₹)</label>
+                  <input type="number" id="set-discount-duplex" value="0.5" min="0" step="0.1">
+                </div>
+                <div class="form-group">
+                  <label for="set-min-order">Minimum Order Value (₹)</label>
+                  <input type="number" id="set-min-order" value="5" min="0">
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button class="save-settings-btn" onclick="saveShopSettings()">
+                  Save Settings
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="shop.js"></script>
+</body>
+</html>
